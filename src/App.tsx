@@ -1,7 +1,6 @@
 import "./App.css";
+import type { ReactNode } from "react";
 
-function App() {
+export default function App(): ReactNode {
   return <div>hello world!</div>;
 }
-
-export default App;
