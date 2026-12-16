@@ -97,8 +97,8 @@
 
   --color-text: light-dark(var(--color-gray-800), var(--color-gray-100));
   --color-text-secondary: light-dark(
-    var(--color-gray-600),
-    var(--color-gray-200)
+          var(--color-gray-600),
+          var(--color-gray-200)
   );
 
   --color-border: light-dark(var(--color-gray-300), var(--color-gray-600));
@@ -107,6 +107,14 @@
   --color-primary: var(--color-sky-500);
   --color-primary-dark: var(--color-sky-600);
   --color-primary-contrast: var(--color-white);
+
+  --color-success-fade: light-dark(
+          var(--color-emerald-50),
+          var(--color-emerald-950)
+  );
+  --color-success: var(--color-emerald-500);
+  --color-success-dark: var(--color-emerald-600);
+  --color-success-contrast: var(--color-white);
 
   --color-danger-fade: light-dark(var(--color-rose-50), var(--color-rose-950));
   --color-danger: var(--color-rose-500);
