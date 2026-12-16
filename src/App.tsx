@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import BoardCard from "@/components/BoardCard/BoardCard.tsx";
+
 import styles from "./App.module.css";
 
 export default function App(): ReactNode {
@@ -13,52 +15,28 @@ export default function App(): ReactNode {
         </div>
         <ul className={styles.boards}>
           <li>
-            <div className={styles.board}>
-              <div className={styles.cover}> </div>
-              <div className={styles.content}>
-                <div className={styles.header}>
-                  <div className={styles.title}>Board 1</div>
-                  <a href="/board">View</a>
-                </div>
-                <p className={styles.description}>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ad
-                  aliquid aperiam architecto atque consequuntur corporis cumque
-                  dicta, eos, eum excepturi expedita fuga id in incidunt ipsum
-                  itaque laboriosam minima nam nemo non numquam officiis, porro
-                </p>
-              </div>
-            </div>
+            <BoardCard
+              id={1}
+              title="Sprint Tasks"
+              description="A board to keep track of the team's work during each sprint. Tasks move from To Do through In Progress until they reach Done."
+              color="blue"
+            />
           </li>
           <li>
-            <div className={styles.board}>
-              <div className={styles.cover}> </div>
-              <div className={styles.content}>
-                <div className={styles.header}>
-                  <div className={styles.title}>Board 2</div>
-                  <a href="/board">View</a>
-                </div>
-                <p className={styles.description}>
-                  quaerat qui quia rem repellat repellendus reprehenderit sed
-                  tempora temporibus veritatis voluptates voluptatibus.
-                  Excepturi, odio.
-                </p>
-              </div>
-            </div>
+            <BoardCard
+              id={2}
+              title="Content Calendar"
+              description="Plan and manage posts, blogs, or videos ahead of time. Items flow from Idea to Draft and finally to Published for a smooth content pipeline."
+              color="gray"
+            />
           </li>
           <li>
-            <div className={styles.board}>
-              <div className={styles.cover}> </div>
-              <div className={styles.content}>
-                <div className={styles.header}>
-                  <div className={styles.title}>Board 3</div>
-                  <a href="/board">View</a>
-                </div>
-                <p className={styles.description}>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                  Exercitationem, nulla!{" "}
-                </p>
-              </div>
-            </div>
+            <BoardCard
+              id={3}
+              title="Personal Goals"
+              description="Organize personal or professional goals into small tasks."
+              color="yellow"
+            />
           </li>
         </ul>
       </main>
