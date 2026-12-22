@@ -6,8 +6,13 @@ import styles from "./ListItem.module.css";
 
 type Props = {
   item: ListItemType;
+  onClick?: (id: string) => void;
 };
 
-export default function ListItem({ item }: Props): ReactNode {
-  return <div className={styles["list-item"]}>{item.title}</div>;
+export default function ListItem({ item, onClick }: Props): ReactNode {
+  return (
+    <div className={styles["list-item"]} onClick={() => onClick?.(item.id)}>
+      {item.title}
+    </div>
+  );
 }

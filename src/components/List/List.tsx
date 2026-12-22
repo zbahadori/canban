@@ -11,9 +11,10 @@ import styles from "./List.module.css";
 
 type Props = {
   list: ListType;
+  onClick?: (id: string) => void;
 };
 
-export default function List({ list }: Props): ReactNode {
+export default function List({ list, onClick }: Props): ReactNode {
   return (
     <div className={styles.list}>
       <div className={styles.header}>
@@ -25,7 +26,7 @@ export default function List({ list }: Props): ReactNode {
       <ul className={styles.items}>
         {list.items.map((item) => (
           <li key={item.id}>
-            <ListItem item={item} />
+            <ListItem item={item} onClick={onClick} />
           </li>
         ))}
       </ul>
