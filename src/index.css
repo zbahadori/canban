@@ -1,17 +1,14 @@
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-    caret-color: var(--color-primary);
-    accent-color: var(--color-primary);
-
-    font-family: "Vazirmatn", sans-serif;
+  font-family: "Vazirmatn", sans-serif;
 }
 
 input,
@@ -25,26 +22,27 @@ datalist,
 output,
 option,
 optgroup {
-    font: inherit;
+  font: inherit;
 }
 
 body {
-    background-color: var(--color-surface-1);
-    color: var(--color-text);
+  background-color: var(--color-surface-1);
 
-    margin-inline: auto;
+  inline-size: min(75rem, 100% - 2rem);
 
-    font-size: var(--fz-400);
+  margin-inline: auto;
+
+  font-size: var(--fz-400);
 }
 
 ul {
-    list-style: none;
+  list-style: none;
 }
 
 a {
-    color: var(--color-primary);
+  color: var(--color-primary);
 
-    &:hover {
-        color: var(--color-primary-dark);
-    }
+  &:hover {
+    color: var(--color-primary-dark);
+  }
 }

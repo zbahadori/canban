@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import { Route, Routes } from "react-router";
 
@@ -13,7 +13,7 @@ export default function App(): ReactNode {
     <Routes>
       <Route element={<RootLayout />}>
         <Route index element={<HomePage />} />
-        <Route path="/board/:id" element={<BoardPage />} />
+        <Route path="board/:id" element={<BoardPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

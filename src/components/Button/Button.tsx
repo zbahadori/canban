@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import clsx from "clsx";
 
-import styles from "./button.module.css";
+import styles from "./Button.module.css";
 
 type Props = ComponentProps<"button"> & {
   variant?: "solid" | "outlined";

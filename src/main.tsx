@@ -1,7 +1,10 @@
-import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { BrowserRouter } from "react-router";
+
+import { ErrorBoundary } from "react-error-boundary";
+
+import ErrorPage from "@/pages/ErrorPage/ErrorPage.tsx";
 
 import App from "./App.tsx";
 
@@ -12,9 +15,9 @@ import "./styles/shapes.css";
 import "./styles/typography.css";
 
 createRoot(document.getElementById("root")!).render(
-  <StrictMode>
+  <ErrorBoundary FallbackComponent={ErrorPage}>
     <BrowserRouter>
       <App />
     </BrowserRouter>
-  </StrictMode>,
+  </ErrorBoundary>,
 );
