@@ -1,5 +1,6 @@
 import { type ReactNode, useCallback, useState } from "react";
 
+import Button from "@/components/Button/Button.tsx";
 import IconButton from "@/components/IconButton/IconButton.tsx";
 import List from "@/components/List/List.tsx";
 
@@ -30,6 +31,11 @@ export default function Board(): ReactNode {
       <div className={styles.toolbar}>
         <div className={styles.title}>Board Title</div>
         <div className={styles.actions}>
+          <div className="spacer">
+            <Button>todo</Button>
+            <Button>doing</Button>
+            <Button>done</Button>
+          </div>
           <IconButton>
             <MingcuteEdit2Line />
           </IconButton>
