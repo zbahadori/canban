@@ -114,6 +114,15 @@ export default function Board(): ReactNode {
     [activeItemId, activeListId],
   );
 
+  const handleCreateButtonClick = (): void => {
+    setLists((old) => {
+      const clone = [...old];
+      const id = globalThis.crypto.randomUUID();
+      clone[0] = { ...clone[0], items: [...clone[0].items, { id, title: id }] };
+      return clone;
+    });
+  };
+
   const editIcon = useMemo(() => <MingcuteEdit2Line />, []);
   const addIcon = useMemo(() => <MingcuteAddLine />, []);
 
@@ -139,7 +148,7 @@ export default function Board(): ReactNode {
           )}
 
           <IconButton>{editIcon}</IconButton>
-          <IconButton>{addIcon}</IconButton>
+          <IconButton onClick={handleCreateButtonClick}>{addIcon}</IconButton>
         </div>
       </div>
       <ul className={styles.lists}>
