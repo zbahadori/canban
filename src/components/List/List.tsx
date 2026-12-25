@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useMemo } from "react";
 
 import IconButton from "@/components/IconButton/IconButton.tsx";
 import ListItem from "@/components/ListItem/ListItem.tsx";
@@ -15,13 +15,12 @@ type Props = {
 };
 
 export default function List({ list, onClick }: Props): ReactNode {
+  const moreIcon = useMemo(() => <MingcuteMore1Line />, []);
   return (
     <div className={styles.list}>
       <div className={styles.header}>
         <div className={styles.title}>{list.title}</div>
-        <IconButton>
-          <MingcuteMore1Line />
-        </IconButton>
+        <IconButton>{moreIcon}</IconButton>
       </div>
       <ul className={styles.items}>
         {list.items.map((item) => (
