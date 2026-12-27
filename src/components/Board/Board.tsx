@@ -41,6 +41,14 @@ export default function Board(): ReactNode {
     save(lists);
   }, [lists]);
 
+  useEffect(() => {
+    document.addEventListener("keydown", (e) => {
+      if (e.code != "Escape") return;
+      setActiveListId(null);
+      setActiveItemId(null);
+    });
+  }, []);
+
   const handleListItemClick = useCallback(
     (listId: string, itemId: string): void => {
       setActiveItemId(itemId);
