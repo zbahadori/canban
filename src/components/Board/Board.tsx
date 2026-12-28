@@ -42,11 +42,17 @@ export default function Board(): ReactNode {
   }, [lists]);
 
   useEffect(() => {
-    document.addEventListener("keydown", (e) => {
+    const handleDocumentKeyDown = (e: KeyboardEvent): void => {
       if (e.code != "Escape") return;
       setActiveListId(null);
       setActiveItemId(null);
-    });
+    };
+    document.addEventListener("keydown", handleDocumentKeyDown);
+
+    //cleanUp || unMount
+    return () => {
+      document.removeEventListener("keydown", handleDocumentKeyDown);
+    };
   }, []);
 
   const handleListItemClick = useCallback(
