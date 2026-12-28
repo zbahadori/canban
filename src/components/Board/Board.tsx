@@ -1,10 +1,4 @@
-import {
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { type ReactNode, useEffect, useState } from "react";
 
 import Button from "@/components/Button/Button.tsx";
 import IconButton from "@/components/IconButton/IconButton.tsx";
@@ -55,15 +49,12 @@ export default function Board(): ReactNode {
     };
   }, []);
 
-  const handleListItemClick = useCallback(
-    (listId: string, itemId: string): void => {
-      setActiveItemId(itemId);
-      setActiveListId(listId);
-    },
-    [],
-  );
+  const handleListItemClick = (listId: string, itemId: string): void => {
+    setActiveItemId(itemId);
+    setActiveListId(listId);
+  };
 
-  const handleRemoveButtonClick = useCallback((): void => {
+  const handleRemoveButtonClick = (): void => {
     setLists((old) => {
       try {
         const activeListIndex = old.findIndex(
@@ -98,58 +89,55 @@ export default function Board(): ReactNode {
         setActiveListId(null);
       }
     });
-  }, [activeItemId, activeListId]);
+  };
 
-  const handleMoveButtonClick = useCallback(
-    (destinationListId: string): void => {
-      setLists((old) => {
-        try {
-          const activeListIndex = old.findIndex(
-            (list) => list.id === activeListId,
-          );
+  const handleMoveButtonClick = (destinationListId: string): void => {
+    setLists((old) => {
+      try {
+        const activeListIndex = old.findIndex(
+          (list) => list.id === activeListId,
+        );
 
-          const destinationListIndex = old.findIndex(
-            (list) => list.id === destinationListId,
-          );
+        const destinationListIndex = old.findIndex(
+          (list) => list.id === destinationListId,
+        );
 
-          if (activeListIndex === -1 || destinationListIndex === -1) {
-            console.error("Cannot find desired list");
-            return old;
-          }
-          const clone = [...old];
-          const activeList = {
-            ...clone[activeListIndex],
-            items: [...clone[activeListIndex].items],
-          };
-          const destinationList = {
-            ...clone[destinationListIndex],
-            items: [...clone[destinationListIndex].items],
-          };
-
-          const activeItemIndex = activeList.items.findIndex(
-            (item) => item.id === activeItemId,
-          );
-
-          if (activeItemIndex === -1) {
-            console.error("Cannot find desired item");
-            return old;
-          }
-
-          const [activeItem] = activeList.items.splice(activeItemIndex, 1);
-          destinationList.items.push(activeItem);
-
-          clone[activeListIndex] = activeList;
-          clone[destinationListIndex] = destinationList;
-
-          return clone;
-        } finally {
-          setActiveItemId(null);
-          setActiveListId(null);
+        if (activeListIndex === -1 || destinationListIndex === -1) {
+          console.error("Cannot find desired list");
+          return old;
         }
-      });
-    },
-    [activeItemId, activeListId],
-  );
+        const clone = [...old];
+        const activeList = {
+          ...clone[activeListIndex],
+          items: [...clone[activeListIndex].items],
+        };
+        const destinationList = {
+          ...clone[destinationListIndex],
+          items: [...clone[destinationListIndex].items],
+        };
+
+        const activeItemIndex = activeList.items.findIndex(
+          (item) => item.id === activeItemId,
+        );
+
+        if (activeItemIndex === -1) {
+          console.error("Cannot find desired item");
+          return old;
+        }
+
+        const [activeItem] = activeList.items.splice(activeItemIndex, 1);
+        destinationList.items.push(activeItem);
+
+        clone[activeListIndex] = activeList;
+        clone[destinationListIndex] = destinationList;
+
+        return clone;
+      } finally {
+        setActiveItemId(null);
+        setActiveListId(null);
+      }
+    });
+  };
 
   const handleCreateButtonClick = (): void => {
     setLists((old) => {
@@ -159,9 +147,6 @@ export default function Board(): ReactNode {
       return clone;
     });
   };
-
-  const editIcon = useMemo(() => <MingcuteEdit2Line />, []);
-  const addIcon = useMemo(() => <MingcuteAddLine />, []);
 
   return (
     <div className={styles.board}>
@@ -184,8 +169,12 @@ export default function Board(): ReactNode {
             </div>
           )}
 
-          <IconButton>{editIcon}</IconButton>
-          <IconButton onClick={handleCreateButtonClick}>{addIcon}</IconButton>
+          <IconButton>
+            <MingcuteEdit2Line />
+          </IconButton>
+          <IconButton onClick={handleCreateButtonClick}>
+            <MingcuteAddLine />
+          </IconButton>
         </div>
       </div>
       <ul className={styles.lists}>
