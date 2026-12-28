@@ -1,8 +1,9 @@
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useContext, useEffect, useState } from "react";
 
 import Button from "@/components/Button/Button.tsx";
 import IconButton from "@/components/IconButton/IconButton.tsx";
 import List from "@/components/List/List.tsx";
+import { CounterContext } from "@/components/context/counter-context.ts";
 
 import { listsData } from "@/data/lists-data.ts";
 
@@ -27,6 +28,7 @@ function load(): ListType[] {
   return JSON.parse(items);
 }
 export default function Board(): ReactNode {
+  const { count, increment } = useContext(CounterContext);
   const [lists, setLists] = useState<ListType[]>(load);
 
   const [activeListId, setActiveListId] = useState<string | null>(null);
@@ -133,6 +135,7 @@ export default function Board(): ReactNode {
   };
 
   const handleCreateButtonClick = (): void => {
+    increment();
     setLists((old) => {
       const clone = [...old];
       const id = globalThis.crypto.randomUUID();
@@ -144,7 +147,7 @@ export default function Board(): ReactNode {
   return (
     <div className={styles.board}>
       <div className={styles.toolbar}>
-        <div className={styles.title}>Board Title</div>
+        <div className={styles.title}>Board Title {count}</div>
         <div className={styles.actions}>
           {activeListId !== null && (
             <div className={styles.spacer}>
