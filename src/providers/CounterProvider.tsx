@@ -1,6 +1,6 @@
 import { type PropsWithChildren, type ReactNode, useState } from "react";
 
-import { CounterContext } from "@/components/context/counter-context.ts";
+import { CounterContext } from "@/context/counter-context.ts";
 
 type Props = PropsWithChildren;
 
