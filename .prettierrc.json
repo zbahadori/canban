@@ -25,6 +25,7 @@
     "^@/pages",
     "^@/providers",
     "^@/reducers",
+    "^@/reducers",
     "^@/schemas",
     "^@/stores",
     "^@/types",
