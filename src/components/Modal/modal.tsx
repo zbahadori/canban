@@ -1,8 +1,8 @@
 import {
   type ComponentProps,
+  type MouseEvent,
   type ReactNode,
   type RefObject,
-  useRef,
 } from "react";
 
 import clsx from "clsx";
@@ -22,13 +22,27 @@ export default function Modal({
   className,
   heading,
   children,
+  onClick,
   ...otherProps
 }: Props): ReactNode {
+  const handleDialogClick = (e: MouseEvent<HTMLDialogElement>): void => {
+    // console.log("target", e.target);
+    // console.log("current target", e.currentTarget);
+    if (e.target === e.currentTarget) {
+      ref.current?.close();
+    }
+    onClick?.(e);
+  };
   const handleCloseButtonClick = (): void => {
     ref.current?.close();
   };
   return (
-    <dialog ref={ref} className={clsx(styles.modal, className)} {...otherProps}>
+    <dialog
+      ref={ref}
+      className={clsx(styles.modal, className)}
+      {...otherProps}
+      onClick={handleDialogClick}
+    >
       <header>
         <div className="heading">{heading}</div>
         <div className="actions">
