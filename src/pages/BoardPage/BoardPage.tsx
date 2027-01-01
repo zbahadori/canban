@@ -4,6 +4,7 @@ import clsx from "clsx";
 
 import Board from "@/components/Board/Board.tsx";
 import Button from "@/components/Button/Button.tsx";
+import CreateListItemModal from "@/components/CreateListItemModal/CreateListItemModal.tsx";
 import Modal from "@/components/Modal/modal.tsx";
 
 import ActiveItemProvider from "@/providers/ActiveItemProvider.tsx";
@@ -24,9 +25,7 @@ export default function BoardPage(): ReactNode {
           <Button color="primary" onClick={handleOpenButtonClick}>
             Open
           </Button>
-          <Modal ref={ref} heading="this is heading">
-            This is children
-          </Modal>
+          <CreateListItemModal ref={ref} />
         </div>
       </ActiveItemProvider>
     </BoardProvider>

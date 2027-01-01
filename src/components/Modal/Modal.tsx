@@ -15,6 +15,7 @@ import styles from "./modal.module.css";
 
 type Props = ComponentProps<"dialog"> & {
   ref: RefObject<HTMLDialogElement | null>;
+  contentClassName?: string;
   heading: string;
 };
 export default function Modal({
@@ -23,6 +24,7 @@ export default function Modal({
   heading,
   children,
   onClick,
+  contentClassName,
   ...otherProps
 }: Props): ReactNode {
   const handleDialogClick = (e: MouseEvent<HTMLDialogElement>): void => {
@@ -51,7 +53,7 @@ export default function Modal({
           </IconButton>
         </div>
       </header>
-      <main>{children}</main>
+      <main className={contentClassName}>{children}</main>
     </dialog>
   );
 }
