@@ -1,6 +1,6 @@
 import {
   type ComponentProps,
-  type HTMLInputTypeAttribute,
+  // type HTMLInputTypeAttribute,
   type ReactNode,
   useId,
 } from "react";
