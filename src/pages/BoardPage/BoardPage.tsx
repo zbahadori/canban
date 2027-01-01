@@ -1,11 +1,8 @@
 import { type ReactNode, useRef } from "react";
 
-import clsx from "clsx";
-
 import Board from "@/components/Board/Board.tsx";
 import Button from "@/components/Button/Button.tsx";
 import CreateListItemModal from "@/components/CreateListItemModal/CreateListItemModal.tsx";
-import Modal from "@/components/Modal/modal.tsx";
 
 import ActiveItemProvider from "@/providers/ActiveItemProvider.tsx";
 import BoardProvider from "@/providers/BoardProvider.tsx";
@@ -21,11 +18,12 @@ export default function BoardPage(): ReactNode {
     <BoardProvider>
       <ActiveItemProvider>
         <div className={styles["board-page"]}>
-          {/*<Board />*/}
           <Button color="primary" onClick={handleOpenButtonClick}>
             Open
           </Button>
-          <CreateListItemModal ref={ref} />
+          <Board />
+
+          <CreateListItemModal ref={ref} listId="1" />
         </div>
       </ActiveItemProvider>
     </BoardProvider>
